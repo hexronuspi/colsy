@@ -1,25 +1,26 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
+import { Geist, Geist_Mono, Playfair_Display } from "next/font/google";
 import "./globals.css";
-import { Providers } from "@/app/providers";
-import { Analytics } from "@vercel/analytics/next"
+import React from "react";
 
-const geistSans = localFont({
-  src: "./fonts/GeistVF.woff",
-  variable: "--font-geist",
-  weight: "100 900",
-  display: "swap",
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
 });
-const geistMono = localFont({
-  src: "./fonts/GeistMonoVF.woff",
+
+const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
-  weight: "100 900",
-  display: "swap",
+  subsets: ["latin"],
+});
+
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
+  subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "Coder Duo | AI Coding Helper",
-  description: "Ace your resume with our AI coding helper, practice with manually added and AI-generated questions, and enjoy guided hint-based solving.",
+  title: "Cosly",
+  description: "Building document intelligence for the world's most demanding workloads.",
 };
 
 export default function RootLayout({
@@ -28,16 +29,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <head>
-        <script src="https://checkout.razorpay.com/v1/checkout.js" async defer></script>
-        <meta name="google-adsense-account" content="ca-pub-5779841991650029"/>
-      </head>
+    <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${playfair.variable} antialiased`}
       >
-        <Providers>{children}</Providers>
-        <Analytics />
+        {children}
       </body>
     </html>
   );
